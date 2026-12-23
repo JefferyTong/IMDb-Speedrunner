@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#dff2ff" />
+  <meta name="description" content="Find a connection between two people through movies and television." />
+  <title>IMDb Speedrunner</title>
+  <link rel="preconnect" href="https://image.tmdb.org" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell" id="top">
+    <header class="intro">
+      <div class="title-spark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1>IMDb Speedrunner</h1>
+      <p>How are two people connected through movies and TV? Pick your pair and follow the links.</p>
+    </header>
+
+    <section class="search-panel" aria-label="Find a connection">
+      <div class="people-inputs">
+        <div class="person-input-wrap">
+          <label for="startQuery">STARTING PERSON</label>
+          <input id="startQuery" type="text" placeholder="Try Meryl Streep" autocomplete="off" />
+          <div class="person-choice" id="startChoice"></div>
+          <div class="suggestions" id="startSuggestions" hidden></div>
+        </div>
+        <div class="connector-word" aria-hidden="true"><span>TO</span></div>
+        <div class="person-input-wrap">
+          <label for="endQuery">CONNECT TO</label>
+          <input id="endQuery" type="text" placeholder="Try Samuel L. Jackson" autocomplete="off" />
+          <div class="person-choice" id="endChoice"></div>
+          <div class="suggestions" id="endSuggestions" hidden></div>
+        </div>
+      </div>
+      <div class="search-action">
+        <button id="findPath" type="button" disabled>Find the connection <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="inline-message" id="searchMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="searchProgress" class="progress-panel" hidden aria-live="polite">
+      <strong id="progressTitle">Connecting…</strong>
+      <div class="progress-track" role="progressbar" aria-label="Searching film and television connections">
+        <span id="progressBar"></span>
+      </div>
+      <span id="progressNumber" class="visually-hidden">0%</span>
+      <span id="progressDetail" class="visually-hidden">Checking shared film and television credits.</span>
+    </section>
+
+    <section id="resultsSection" hidden>
+      <p id="resultSentence" class="result-sentence" aria-live="polite"></p>
+
+      <section id="routeGraphPanel" class="graph-panel" hidden aria-label="Connection map">
+        <div class="graph-heading">
+          <h2>Connection map</h2>
+          <div class="graph-tools" aria-label="Map controls">
+            <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <button id="resetGraph" type="button" aria-label="Reset map">↺</button>
+          </div>
+        </div>
+        <div id="graphViewport" class="graph-viewport">
+          <svg id="connectionGraph" role="img" aria-label="People connected through shortest shared film and television credit paths"></svg>
+        </div>
+        <div id="recognizableRouteWrap" class="recognizable-route" hidden>
+          <span class="route-kicker">MOST RECOGNIZABLE ROUTE</span>
+          <div id="recognizableRoute"></div>
+        </div>
+      </section>
+
+      <p class="method-note" id="methodNote"></p>
+    </section>
+
+    <footer class="site-footer" id="creditFooter" hidden>
+      <span>IMDb Speedrunner is an independent fan project and is not affiliated with IMDb.</span>
+      <a class="data-credit" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">
+        <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_1.svg" alt="TMDB" />
+        <span>Film and television data provided by TMDB. This product is not endorsed or certified by TMDB.</span>
+      </a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
