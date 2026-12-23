@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const PROXY_BASE = '/.netlify/functions/tmdb';
+  const PROXY_BASE = '/api/tmdb';
   const IMAGE_BASE = 'https://image.tmdb.org/t/p/w185';
   const TITLE_LIMIT = 6;
   const COLLAB_LIMIT = 20;
