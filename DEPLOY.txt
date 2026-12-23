@@ -1,0 +1,32 @@
+IMDb SPEEDRUNNER — PUBLIC WEBSITE DEPLOYMENT
+
+This edition uses a small Netlify serverless function so the TMDB access token stays on the server. Do not put the token in index.html, app.js, or any other public file.
+
+BEFORE DEPLOYING
+1. The access token previously pasted into chat should be treated as exposed. Revoke it in your TMDB account and create a replacement token.
+2. Do not commit the replacement token to GitHub or include it in the ZIP.
+
+DEPLOY WITH NETLIFY + GITHUB
+1. Download and extract imdb-speedrunner-public-site.zip.
+2. Create a new GitHub repository (private is fine) and upload the extracted project files, keeping the folder structure. In particular, keep netlify/functions/tmdb.mjs and netlify.toml in place.
+3. In Netlify, choose Add new project > Import an existing project, then connect the GitHub repository.
+4. Netlify reads netlify.toml automatically. The publish directory is the project root (.) and the function directory is netlify/functions. No build command is needed.
+5. Before deploying, open the site's Environment variables settings and add:
+   Key: TMDB_READ_TOKEN
+   Value: paste the NEW TMDB API Read Access Token you generated
+6. Deploy the site. Netlify will assign a public *.netlify.app address.
+7. Open the public address and try a search.
+
+IMPORTANT
+- Do not use Netlify Drop for this edition: a static drag-and-drop deploy does not build the serverless function this site needs.
+- The API Read Access Token is stored only as a Netlify environment variable and is used by the serverless function. It is not sent to the browser.
+- Visitors do not need to paste a token or create a developer account.
+- This remains a non-commercial prototype. TMDB attribution is displayed below search results.
+
+PROJECT FILES
+- index.html: page structure
+- styles.css: blue, simplified interface
+- app.js: search, graph, routes and results
+- netlify/functions/tmdb.mjs: server-side data proxy
+- netlify.toml: Netlify configuration
+- _headers: basic browser security headers

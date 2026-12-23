@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#174b83" />
+  <meta name="description" content="Find the shortest film and television connection between two people." />
+  <title>IMDb Speedrunner</title>
+  <link rel="preconnect" href="https://image.tmdb.org" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell" id="top">
+    <header class="intro">
+      <h1>IMDb Speedrunner</h1>
+      <p>How many movie and TV connections separate two people? Enter their names and find the shortest route.</p>
+    </header>
+
+    <section class="search-panel" aria-label="Find a connection">
+      <div class="people-inputs">
+        <div class="person-input-wrap">
+          <label for="startQuery">FROM</label>
+          <input id="startQuery" type="text" placeholder="e.g. Meryl Streep" autocomplete="off" />
+          <div class="person-choice" id="startChoice"></div>
+          <div class="suggestions" id="startSuggestions" hidden></div>
+        </div>
+        <div class="connector-word" aria-hidden="true">to</div>
+        <div class="person-input-wrap">
+          <label for="endQuery">TO</label>
+          <input id="endQuery" type="text" placeholder="e.g. Samuel L. Jackson" autocomplete="off" />
+          <div class="person-choice" id="endChoice"></div>
+          <div class="suggestions" id="endSuggestions" hidden></div>
+        </div>
+      </div>
+      <select id="searchBudget" aria-label="Search depth" hidden><option value="40" selected>Balanced</option></select>
+      <div class="search-action">
+        <button id="findPath" type="button" disabled>Find the connection</button>
+      </div>
+      <div class="inline-message" id="searchMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="searchProgress" class="progress-panel" hidden aria-live="polite">
+      <div class="progress-heading">
+        <strong id="progressTitle">Finding the connection…</strong>
+        <span id="progressNumber">0%</span>
+      </div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <p id="progressDetail">Checking shared film and television credits.</p>
+      <div class="progress-stats" hidden><span id="expandedCount">0</span><span id="titleCount">0</span><span id="requestCount">0</span></div>
+      <button id="cancelSearch" class="text-button" type="button">Cancel</button>
+    </section>
+
+    <section id="resultsSection" hidden>
+      <div class="results-title-row">
+        <div>
+          <p class="eyebrow">THE RESULT</p>
+          <h2>Your connection</h2>
+        </div>
+        <button id="newSearch" class="new-search" type="button">New search</button>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span class="stat-label">DEGREES OF SEPARATION</span>
+          <strong id="degreeStat">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">SHORTEST PATHS FOUND</span>
+          <strong id="pathStat">—</strong>
+        </article>
+      </div>
+      <span id="networkStat" hidden></span>
+      <div id="resultNotice" class="result-notice"></div>
+
+      <section id="routeGraphPanel" class="result-panel graph-panel" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">THE CONNECTIONS</p><h3>Connection map</h3></div>
+          <div class="graph-tools">
+            <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <button id="resetGraph" type="button" aria-label="Reset graph">↺</button>
+          </div>
+        </div>
+        <p class="section-description">Each circle is a person. Lines show the movie or show that connects them.</p>
+        <div id="graphViewport" class="graph-viewport"><svg id="connectionGraph" role="img" aria-label="Interactive map of people connected by film and television credits"></svg></div>
+        <div class="graph-legend"><span><i class="legend-endpoint"></i> Starting and ending people</span><span><i class="legend-middle"></i> Connecting people</span><span>Move the map by dragging; zoom with the buttons or scroll.</span></div>
+      </section>
+
+      <div class="route-columns">
+        <section class="result-panel recognizable-panel">
+          <p class="eyebrow">THE MOST RECOGNIZABLE ROUTE</p>
+          <h3>Most achievable path</h3>
+          <p class="section-description">The shortest route that goes through the most familiar names.</p>
+          <div id="recognizableRoute" class="route-chain"></div>
+          <div id="recognizableScore" class="score-line"></div>
+        </section>
+        <section class="result-panel alternatives-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">OTHER OPTIONS</p><h3>Other shortest paths</h3></div>
+            <span class="route-count" id="alternativesCount">0</span>
+          </div>
+          <div id="alternativeRoutes" class="alternative-list"></div>
+        </section>
+      </div>
+      <p class="method-note" id="methodNote"></p>
+    </section>
+
+    <footer class="site-footer" id="creditFooter" hidden>
+      <span>IMDb Speedrunner is an independent fan project and is not affiliated with IMDb.</span>
+      <a class="data-credit" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">
+        <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_1.svg" alt="TMDB" />
+        <span>Film and television data provided by TMDB. This product is not endorsed or certified by TMDB.</span>
+      </a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
