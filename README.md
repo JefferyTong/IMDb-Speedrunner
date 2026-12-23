@@ -1,17 +1,6 @@
 # IMDb Speedrunner
+https://imdb-speedrunner.vercel.app/
 
-A small web app that explores film and television credits to find connections between two people. It shows degrees of separation, the shortest paths found, an interactive people graph, and a popularity-ranked “most achievable” route.
+A web app scraping TMDB (The Movie Database) to find connections between two people within film and television credits. It shows degrees of separation (think Erdős or Bacon number), the shortest paths found, an interactive graph displaying the shortest paths, and a "most-achievable" route determined from the ranked popularity of its constituents.
 
-## Deploy
-
-See [DEPLOY.txt](DEPLOY.txt). This edition is designed for Netlify with Git deployment because it includes a serverless function. Netlify Drop is not sufficient for this version.
-
-Set the Netlify environment variable `TMDB_READ_TOKEN` to a newly generated TMDB API Read Access Token. Never place the token in the frontend or commit it to source control.
-
-## Notes
-
-- The application uses TMDB data, not IMDb's database. IMDb is named in the product as the familiar concept, but the app is an independent fan project and is not affiliated with IMDb.
-- One shared movie or television credit creates one person-to-person degree.
-- The displayed route is the shortest route in the explored credit sample. The search has bounded exploration and cannot guarantee the absolute shortest path across every credit.
-- The “most achievable” route ranks shortest routes using available person-popularity signals. Popularity is only a rough stand-in for public recognizability.
-- TMDB attribution is shown with the results.
+Note: the application does not use IMDb's database. The project is called IMDb speedrunner because of its inspiration from Wikipedia speedruns, where people compete to find the quickest path between articles, except in this case, you find connections through movies and TV. This is just a fun side-project for a game I've played with friends, so some parts are a bit buggy. Beyond a certain number of paths, the connection map becomes a bit difficult to decipher.
