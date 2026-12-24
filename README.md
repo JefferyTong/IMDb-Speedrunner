@@ -1,4 +1,4 @@
-# IMDb Speedrunner
+# Six Degrees of IMDb
 https://imdb-speedrunner.vercel.app/
 
 A web app scraping TMDB (The Movie Database) to find connections between two people within film and television credits. It shows degrees of separation (think Erdős or Bacon number), the shortest paths found, an interactive graph displaying the shortest paths, and a "most-achievable" route determined from the ranked popularity of its constituents.
